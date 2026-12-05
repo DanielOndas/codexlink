@@ -15,3 +15,7 @@ Build against an SDK compatible with the user's installed Momentum version. The 
 ## Safety and interface
 
 Maintain a Mac fallback for any pending approval. Never approve a request automatically after Bluetooth disconnects. Responses must be tied to the exact pending request before they can be used. The existing Bluetooth test does not implement approvals.
+
+## Integration milestone (2026-12-05)
+
+`session.py` now owns a Codex app-server stdio thread. Real status streaming and a real command-approval rejection have passed on this Mac. The updated Mac app also passed the original physical HELLO/READY/PING/PONG handshake with the already-installed Flipper app. The newly built FAP's status and remote-response flows still require installation and physical testing. Do not describe those BLE features as verified yet. Remote request details are explicitly published by the user with `/remote`; never automatically export arbitrary server parameters or credentials.

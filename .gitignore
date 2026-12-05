@@ -6,3 +6,7 @@ flipper/dist/
 flipper/.vscode/
 *.elf
 *.o
+__pycache__/
+*.pyc
+.env
+.env.*

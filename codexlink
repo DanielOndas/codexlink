@@ -19,5 +19,8 @@ if [[ ${1:-} == --check ]]; then
   codex --version
   exit
 fi
-open "$app" || "$bin" </dev/null &!
-exec codex "$@"
+if (( $# )); then
+  print -u2 "CodexLink currently accepts --check or --install; use codex directly for normal CLI flags."
+  exit 2
+fi
+exec python3 "$root/session.py" --app "$app"
