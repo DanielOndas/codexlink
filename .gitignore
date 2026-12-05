@@ -1,0 +1,8 @@
+.DS_Store
+.sdk/
+.ufbt/
+build/
+flipper/dist/
+flipper/.vscode/
+*.elf
+*.o
