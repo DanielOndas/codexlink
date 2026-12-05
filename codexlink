@@ -1,0 +1,23 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h}
+app="$root/build/CodexLink.app"
+bin="$app/Contents/MacOS/CodexLink"
+if [[ ${1:-} == --install ]]; then
+  mkdir -p "$HOME/.local/bin"
+  ln -s "$root/codexlink" "$HOME/.local/bin/codexlink"
+  exit
+fi
+if [[ ! -x "$bin" || "$root/main.swift" -nt "$bin" || "$root/Info.plist" -nt "$bin" ]]; then
+  mkdir -p "${bin:h}"
+  cp "$root/Info.plist" "$app/Contents/"
+  swiftc -module-cache-path "$root/build/modules" "$root/main.swift" -o "$bin"
+  codesign --force -s - "$app"
+fi
+if [[ ${1:-} == --check ]]; then
+  codesign --verify "$app"
+  codex --version
+  exit
+fi
+open "$app" || "$bin" </dev/null &!
+exec codex "$@"
