@@ -1,0 +1,26 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h}
+if command -v ufbt >/dev/null 2>&1; then
+  builder=ufbt
+elif [[ -x "/Users/daniel/Desktop/Flipper zero apps/venv/bin/ufbt" ]]; then
+  builder="/Users/daniel/Desktop/Flipper zero apps/venv/bin/ufbt"
+else
+  print -u2 "uFBT is unavailable. Install it and retry."
+  exit 1
+fi
+if [[ -z "${UFBT_HOME:-}" && -d "$root/../.sdk/current" ]]; then
+  export UFBT_HOME="$root/../.sdk"
+fi
+cd "$root/flipper"
+"$builder"
+produced="$root/flipper/dist/codexlink.fap"
+[[ -s "$produced" ]] || { print -u2 "Build produced no codexlink.fap"; exit 1; }
+# Replace only after a successful build, so failure leaves the prior release intact.
+mv -f "$produced" "$root/codexlink.fap"
+if [[ -n "${UFBT_HOME:-}" && -f "$UFBT_HOME/build/codexlink.fap" ]]; then
+  if cmp -s "$UFBT_HOME/build/codexlink.fap" "$root/codexlink.fap"; then
+    rm "$UFBT_HOME/build/codexlink.fap"
+  fi
+fi
+print "Ready: $root/codexlink.fap"
