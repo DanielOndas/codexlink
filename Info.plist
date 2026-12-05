@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>dev.flipos.codexlink</string>
+<key>CFBundleExecutable</key><string>CodexLink</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleName</key><string>CodexLink</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Find and connect to the CodexLink app on your Flipper Zero.</string>
+</dict></plist>
