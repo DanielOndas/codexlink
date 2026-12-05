@@ -1,0 +1,2 @@
+App(appid="codexlink", name="CodexLink", apptype=FlipperAppType.EXTERNAL,
+    entry_point="codexlink_main", stack_size=3072, fap_category="Bluetooth")
